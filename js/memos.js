@@ -218,7 +218,9 @@
           return "";
         }
 
-        return `<img src="${escapeHtml(url)}" alt="${escapeHtml(getResourceFilename(resource))}" loading="lazy" decoding="async" class="h-auto w-full rounded-lg bg-slate-100 object-cover dark:bg-slate-800">`;
+        return `<div class="relative w-full overflow-hidden rounded-lg bg-slate-100 pt-[56.25%] dark:bg-slate-800">
+          <img src="${escapeHtml(url)}" alt="${escapeHtml(getResourceFilename(resource))}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+        </div>`;
       })
       .join("");
     const linkItems = links

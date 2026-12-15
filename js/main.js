@@ -334,6 +334,14 @@
     });
   }
 
+  // Older browsers discard an entire selector list containing :has().
+  if (!window.CSS || !CSS.supports("selector(:has(*))")) {
+    document.querySelectorAll(".gallery p").forEach(function (row) {
+      const count = row.querySelectorAll(":scope > :is(img, a, figure)").length;
+      row.dataset.items = count;
+    });
+  }
+
   setupTheme();
   setupProgress();
   setupMobileMenu();
