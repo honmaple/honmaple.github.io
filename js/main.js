@@ -93,9 +93,47 @@
     const panel = document.querySelector("[data-menu-panel]");
     if (!toggle || !panel) return;
 
+    const desktop = window.matchMedia("(min-width: " + SM_BREAKPOINT + "px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animation = null;
+
+    function finishMenu() {
+      if (animation) {
+        animation.onfinish = null;
+        animation.cancel();
+        animation = null;
+      }
+      panel.classList.toggle("hidden", toggle.getAttribute("aria-expanded") !== "true");
+    }
+
     toggle.addEventListener("click", function () {
-      const isOpen = panel.classList.toggle("hidden") === false;
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      const opening = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(opening));
+      if (desktop.matches || reducedMotion.matches || !panel.animate) {
+        finishMenu();
+        return;
+      }
+
+      // Reverse in place when tapped again mid-transition.
+      if (animation) {
+        animation.reverse();
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      const collapsed = { height: "0px", opacity: 0, overflow: "hidden" };
+      const expanded = { height: panel.scrollHeight + "px", opacity: 1, overflow: "hidden" };
+      animation = panel.animate(opening ? [collapsed, expanded] : [expanded, collapsed], {
+        duration: 220,
+        easing: "ease-in-out",
+        fill: "both",
+      });
+      animation.onfinish = finishMenu;
+    });
+
+    [desktop, reducedMotion].forEach(function (query) {
+      if (query.addEventListener) query.addEventListener("change", finishMenu);
+      else query.addListener(finishMenu);
     });
   }
 

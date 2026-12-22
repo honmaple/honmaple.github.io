@@ -243,7 +243,7 @@
 
     return `
       <div class="mt-3 space-y-2">
-        ${imageItems ? `<div class="grid gap-2 sm:grid-cols-3">${imageItems}</div>` : ""}
+        ${imageItems ? `<div class="not-prose grid gap-2 sm:grid-cols-3">${imageItems}</div>` : ""}
         ${linkItems ? `<div class="flex flex-wrap gap-2">${linkItems}</div>` : ""}
       </div>
     `;
